@@ -49,4 +49,20 @@ final class LazyExtensionCompositionTest extends TestCase
             self::assertSame('wrapped factory', $adapter->getFactory('shared')($container));
         }
     }
+
+    public function testNumericStringExtensionIdsLoadThroughEitherGetter(): void
+    {
+        $container = $this->createMock(ContainerInterface::class);
+        foreach (['getExtensions', 'getFactories'] as $getter) {
+            $wrapped = new ServiceProvider();
+            $wrapped->extend('0', static fn ($container, $previous) => $previous . 'W');
+            $adapter = new InteropServiceProviderAdapter($wrapped);
+            $adapter->extend('0', static fn ($container, $previous) => $previous . 'L');
+            $adapter->$getter();
+            self::assertSame('LW', $adapter->getExtension('0')($container, ''));
+            self::assertSame('LW', $adapter->getExtensions()['0']($container, ''));
+            self::assertSame([], $adapter->getFactories());
+            self::assertSame('LW', $adapter->getExtension('0')($container, ''));
+        }
+    }
 }

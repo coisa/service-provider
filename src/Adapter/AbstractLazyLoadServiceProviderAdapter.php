@@ -69,7 +69,7 @@ abstract class AbstractLazyLoadServiceProviderAdapter extends ServiceProvider
         );
 
         foreach ($this->serviceProvider->getExtensions() as $id => $extension) {
-            $this->extend($id, $extension);
+            $this->extend((string) $id, $extension);
         }
     }
 }
