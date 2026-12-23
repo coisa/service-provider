@@ -68,9 +68,8 @@ abstract class AbstractLazyLoadServiceProviderAdapter extends ServiceProvider
             $this->serviceProvider->getFactories()
         );
 
-        $this->extensions = array_merge_recursive(
-            $this->extensions,
-            $this->serviceProvider->getExtensions()
-        );
+        foreach ($this->serviceProvider->getExtensions() as $id => $extension) {
+            $this->extend($id, $extension);
+        }
     }
 }
