@@ -6,15 +6,17 @@ namespace CoiSA\ServiceProvider\Test\Regression;
 use CoiSA\ServiceProvider\Adapter\InteropServiceProviderAdapter;
 use CoiSA\ServiceProvider\ServiceProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Container\ContainerInterface;
+use RuntimeException;
 
 final class LazyExtensionCompositionTest extends TestCase
 {
     public function testLocalAndWrappedExtensionsRunOnceWithoutChangingFactoryMerging(): void
     {
-        $container = new class implements \Psr\Container\ContainerInterface {
+        $container = new class implements ContainerInterface {
             public function get($id)
             {
-                throw new \RuntimeException('Unexpected container read');
+                throw new RuntimeException('Unexpected container read');
             }
             public function has($id): bool
             {
