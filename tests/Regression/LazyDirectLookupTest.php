@@ -7,6 +7,7 @@ use CoiSA\ServiceProvider\Adapter\AbstractLazyLoadServiceProviderAdapter;
 use CoiSA\ServiceProvider\ServiceProvider;
 use Interop\Container\ServiceProviderInterface;
 use PHPUnit\Framework\TestCase;
+use Throwable;
 
 final class LazyDirectLookupTest extends TestCase
 {
@@ -45,11 +46,11 @@ final class LazyDirectLookupTest extends TestCase
                 try {
                     $wrapped->$getter('missing');
                     self::fail('Missing entry accepted');
-                } catch (\Throwable $expected) {
+                } catch (Throwable $expected) {
                     try {
                         $adapter->$getter('missing');
                         self::fail('Missing adapter entry accepted');
-                    } catch (\Throwable $actual) {
+                    } catch (Throwable $actual) {
                         self::assertSame(get_class($expected), get_class($actual));
                         self::assertSame($expected->getMessage(), $actual->getMessage());
                     }
