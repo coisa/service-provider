@@ -76,7 +76,7 @@ class ServiceProvider extends AbstractServiceProvider
         }
 
         if (\array_key_exists($id, $this->extensions)) {
-            $current = $this->getExtension($id);
+            $current = $this->extensions[$id];
 
             $next      = false === $prepend ? $extension : $current;
             $extension = false === $prepend ? $current : $extension;
