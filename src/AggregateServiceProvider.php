@@ -118,25 +118,19 @@ class AggregateServiceProvider extends ServiceProvider implements \IteratorAggre
     {
         $serviceProvider  = new ServiceProvider();
 
-        [$factories, $extensions] = array_reduce(
-            $this->serviceProviders,
-            function ($carry, $serviceProvider) {
-                return [
-                    array_merge($carry[0], $serviceProvider->getFactories()),
-                    array_merge($carry[1], $serviceProvider->getExtensions()),
-                ];
-            },
-            [[], []]
-        );
-
-        $factories  = array_merge($factories, $this->factories);
-        $extensions = array_merge($extensions, $this->extensions);
-
-        foreach ($factories as $id => $factory) {
-            $serviceProvider->setFactory($id, $factory);
+        foreach ($this->serviceProviders as $provider) {
+            foreach ($provider->getFactories() as $id => $factory) {
+                $serviceProvider->setFactory($id, $factory);
+            }
+            foreach ($provider->getExtensions() as $id => $extension) {
+                $serviceProvider->extend($id, $extension);
+            }
         }
 
-        foreach ($extensions as $id => $extension) {
+        foreach ($this->factories as $id => $factory) {
+            $serviceProvider->setFactory($id, $factory);
+        }
+        foreach ($this->extensions as $id => $extension) {
             $serviceProvider->extend($id, $extension);
         }
 
