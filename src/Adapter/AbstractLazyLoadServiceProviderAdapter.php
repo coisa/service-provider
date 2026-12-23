@@ -15,6 +15,8 @@ declare(strict_types=1);
 
 namespace CoiSA\ServiceProvider\Adapter;
 
+use CoiSA\ServiceProvider\Extension\ServiceProviderExtensionInterface;
+use CoiSA\ServiceProvider\Factory\ServiceProviderFactoryInterface;
 use CoiSA\ServiceProvider\ServiceProvider;
 use Interop\Container\ServiceProviderInterface;
 
@@ -48,6 +50,20 @@ abstract class AbstractLazyLoadServiceProviderAdapter extends ServiceProvider
         $this->lazyLoadServiceProvider();
 
         return parent::getExtensions();
+    }
+
+    public function getFactory(string $id): ServiceProviderFactoryInterface
+    {
+        $this->lazyLoadServiceProvider();
+
+        return parent::getFactory($id);
+    }
+
+    public function getExtension(string $id): ServiceProviderExtensionInterface
+    {
+        $this->lazyLoadServiceProvider();
+
+        return parent::getExtension($id);
     }
 
     abstract protected function getLazyLoadServiceProvider(): ServiceProviderInterface;
