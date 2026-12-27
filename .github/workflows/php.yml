@@ -11,6 +11,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Verify the default Make goal runs the test recipe
+        run: |
+          make -n > "$RUNNER_TEMP/default.txt"
+          make -n tests > "$RUNNER_TEMP/tests.txt"
+          diff -u "$RUNNER_TEMP/default.txt" "$RUNNER_TEMP/tests.txt"
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
