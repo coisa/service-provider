@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace CoiSA\ServiceProvider\Test\Unit;
 
 use CoiSA\ServiceProvider\Adapter\InteropServiceProviderAdapter;
+use CoiSA\ServiceProvider\Extension\CallableExtension;
 use Interop\Container\ServiceProviderInterface;
 use Prophecy\Prophecy\ObjectProphecy;
 
@@ -49,9 +50,9 @@ final class InteropServiceProviderAdapterTest extends ServiceProviderTestCase
         ];
 
         $this->extensions = [
-            uniqid('extension', true),
-            uniqid('extension', true),
-            uniqid('extension', true),
+            'first' => new CallableExtension(static fn () => 'first'),
+            'second' => new CallableExtension(static fn () => 'second'),
+            'third' => new CallableExtension(static fn () => 'third'),
         ];
 
         $this->interopServiceProvider->getFactories()->willReturn($this->factories);
