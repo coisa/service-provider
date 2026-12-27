@@ -16,6 +16,7 @@ declare(strict_types=1);
 namespace CoiSA\ServiceProvider\Exception;
 
 use CoiSA\Exception\Spl\UnexpectedValueException as CoiSAUnexpectedValueException;
+use Throwable;
 
 /**
  * Class UnexpectedValueException.
@@ -33,7 +34,7 @@ final class UnexpectedValueException extends CoiSAUnexpectedValueException imple
     /**
      * @param string          $id
      * @param int             $code
-     * @param null|\Exception $previous
+     * @param null|Throwable  $previous
      *
      * @return UnexpectedValueException
      */
@@ -44,13 +45,13 @@ final class UnexpectedValueException extends CoiSAUnexpectedValueException imple
             $id
         );
 
-        return self::create($message, $code, $previous);
+        return new self($message, $code, $previous);
     }
 
     /**
      * @param string          $id
      * @param int             $code
-     * @param null|\Exception $previous
+     * @param null|Throwable  $previous
      *
      * @return UnexpectedValueException
      */
@@ -61,6 +62,6 @@ final class UnexpectedValueException extends CoiSAUnexpectedValueException imple
             $id
         );
 
-        return self::create($message, $code, $previous);
+        return new self($message, $code, $previous);
     }
 }

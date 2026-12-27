@@ -48,7 +48,9 @@ abstract class ServiceProviderTestCase extends AbstractServiceProviderTestCase
     public function testGetFactoryWithoutGivenFactoryWillThrowUnexpectedValueException(): void
     {
         $this->expectException(UnexpectedValueException::class);
-        $this->getServiceProvider()->getFactory(uniqid('test', true));
+        $this->expectExceptionMessage('Factory "missing.factory" was not found.');
+        $this->expectExceptionCode(0);
+        $this->getServiceProvider()->getFactory('missing.factory');
     }
 
     /**
@@ -57,7 +59,9 @@ abstract class ServiceProviderTestCase extends AbstractServiceProviderTestCase
     public function testGetExtensionWithoutGivenExtensionWillThrowUnexpectedValueException(): void
     {
         $this->expectException(UnexpectedValueException::class);
-        $this->getServiceProvider()->getExtension(uniqid('test', true));
+        $this->expectExceptionMessage('Extension "missing.extension" was not found.');
+        $this->expectExceptionCode(0);
+        $this->getServiceProvider()->getExtension('missing.extension');
     }
 
     /**
